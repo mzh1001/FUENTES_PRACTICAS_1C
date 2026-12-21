@@ -55,16 +55,17 @@ cat("Los numeros de NA en cada una son Hemoglobina:",hemoglobina_na, "Glucosa:",
 ```
 No hay valores ausentes todos los datos estan completados 
 
-#Ejercicio 3:  
-```{r}
-analiticas <- read_delim("INPUT/DATA/analiticas.csv", delim = ";") 
-str(analiticas)
-analiticas
-hemoglobina_na <- sum(is.na(analiticas$hemoglobina))
-glucosa_na <- sum(is.na(analiticas$glucosa))
-colesterol_na <- sum(is.na(analiticas$colesterol))
-visita_na <- sum(is.na(analiticas$visita))
+#Ejercicio 3:  Union de tablas
+## 3.1 :
 
-cat("Los numeros de NA en cada una son Hemoglobina:",hemoglobina_na, "Glucosa:",glucosa_na, "Colesteros:",colesterol_na, "Visita:" , visita_na )
+```{r}
+pacientes %>% left_join(analiticas, by = c("id_paciente" = "paciente_id"))
+pacientes %>% inner_join(analiticas, by = c("id_paciente" = "paciente_id"))
 ```
 
+Se puede observar que el numero de columans no varia sino que cambia el numero de filas. El left join da como resultado un numero de 77 filas y el inner da 74 filas. Esto se debe a que el left join incluye todas las filas de pacientes incluso las que no estan en analiticas y el inner solo los pacientes que estan en las dos listas. Eso quiere decir que hay 3 pacientes que no tienen analiticas.
+
+```{r}
+pacientes %>% left_join(analiticas, by = c("id_paciente" = "paciente_id"))
+pacientes %>% inner_join(analiticas, by = c("id_paciente" = "paciente_id"))
+```
