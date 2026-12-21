@@ -1,5 +1,51 @@
 ---
-title: "Examen1C"
-output: html_document
+title: "Fuentes de Datos Biomédicos y Web Semántica"
+subtitle: "Cuestionario de 1ª convocatoria"
+author: "Nombre y apellidos: Maroua Zaroual Houbbi"
+date: |
+  `r paste0("Curso ", format(Sys.Date(), "%Y"), "–", as.integer(format(Sys.Date(), "%Y")) + 1)`
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: readable
+    number_sections: false
+lang: es
 ---
 
+El repositorio lo podemos encontrar en el siguiente enlace: [Repositorio_GitHub](#%20%5BREPOSITORIO%20GITHUB%5D%7Bhttps://github.com/mzh1001/FUENTES_PRACTICAS_1C%7D)
+
+# Librerías
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(jsonlite)
+library(tidyjson)
+```
+
+# Ejercicio 2: Importacion de datos
+
+## 2.1: Pacientes
+
+```{r}
+pacientes <- fromJSON("INPUT/DATA/pacientes.json") 
+#pacientes %>% spread_all() %>% glimpse()
+str(pacientes)
+view(pacientes)
+as_tibble(pacientes)
+
+```
+
+Podemos observar que los datos pertenecen a 40 pacientes en los cuales se indica en que servicio se encuentran ingresados. Tambieen aporta datos como dias de insstancia sexo, edad si son fumadores etc. De estas variables de distinto tipo ninguna es un json anidado por lo que se puede pasar directamente a un tibble.
+
+## 2.2: Analiticas
+
+```{r}
+analiticas <- read_delim("INPUT/DATA/analiticas.csv", delim = ";") 
+str(analiticas)
+analiticas
+
+```
+
+#Ejercicio 3:   
