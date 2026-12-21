@@ -34,7 +34,7 @@ pacientes <- fromJSON("INPUT/DATA/pacientes.json")
 str(pacientes)
 view(pacientes)
 as_tibble(pacientes)
-
+pacientes
 ```
 
 Podemos observar que los datos pertenecen a 40 pacientes en los cuales se indica en que servicio se encuentran ingresados. También, aporta datos como dias de insstancia sexo, edad si son fumadores etc. De estas variables de distinto tipo ninguna es un json anidado por lo que se puede pasar directamente a un tibble.
@@ -61,11 +61,16 @@ No hay valores ausentes todos los datos estan completados
 ```{r}
 pacientes %>% left_join(analiticas, by = c("id_paciente" = "paciente_id"))
 pacientes %>% inner_join(analiticas, by = c("id_paciente" = "paciente_id"))
+#Cuestion 3
+analiticas %>% left_join(pacientes, by = c("paciente_id" = "id_paciente"))
+
 ```
 
 Se puede observar que el numero de columans no varia sino que cambia el numero de filas. El left join da como resultado un numero de 77 filas y el inner da 74 filas. Esto se debe a que el left join incluye todas las filas de pacientes incluso las que no estan en analiticas y el inner solo los pacientes que estan en las dos listas. Eso quiere decir que hay 3 pacientes que no tienen analiticas.
 
-```{r}
-pacientes %>% left_join(analiticas, by = c("id_paciente" = "paciente_id"))
-pacientes %>% inner_join(analiticas, by = c("id_paciente" = "paciente_id"))
-```
+# 3.2:cuestiones
+**Cuenstión 1:** hay pacientes que no presentan estan incluidos en la tabla de analiticas pero si en la de pacientes ya que el left join incluye todos los datos de la tabla pacientes que es la que se encuentra a a la izquierda. Los responsables se puede comprobar en el leftjoin que los deja alfinal con los datos ausentes representadados como NA que son los datos de analiticas. Los responsables son P38, P39 Y P40.
+
+**Cuenstión 2:** porque en los datos de analiticas hay pacientes que presentan más de un registro de analiticas por lo que que salen mayor numero de datos de cruce. Se puede comprobar que el numero de pacientes esta correctamente  introducido ya que el tibble presenta 40 filas igual que el numero de pacientes.
+
+**Cuenstión 3:** Eso se puede comproba con un left join pero en este caso alterando el orden y poniendo analiticas en el lado izquierdo y pacientes en el lado derecho. Al realizar el cruce se muestra un numero mayor de 82 filas. Con esto podemos afirmar que ha pacientes en analiticas que no han sido ingreados o que no tienen registro en pacientes. Son un total de 4 pacientes con 2 analiicas realizadas por cada uno (P41, P42 P43, P44). Estos pacientes no aparecen en los joins solicitados ya que no permiten realizar el cruce innir en el que solo se incluyes los datos que esten en los dos y el el left incluye todos los datos de pacientes y sus datos de analiticas por lo que si no estan registrados en pacientes no apareceran.
