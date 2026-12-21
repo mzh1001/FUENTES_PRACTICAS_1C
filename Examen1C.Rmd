@@ -37,7 +37,7 @@ as_tibble(pacientes)
 
 ```
 
-Podemos observar que los datos pertenecen a 40 pacientes en los cuales se indica en que servicio se encuentran ingresados. Tambieen aporta datos como dias de insstancia sexo, edad si son fumadores etc. De estas variables de distinto tipo ninguna es un json anidado por lo que se puede pasar directamente a un tibble.
+Podemos observar que los datos pertenecen a 40 pacientes en los cuales se indica en que servicio se encuentran ingresados. También, aporta datos como dias de insstancia sexo, edad si son fumadores etc. De estas variables de distinto tipo ninguna es un json anidado por lo que se puede pasar directamente a un tibble.
 
 ## 2.2: Analiticas
 
@@ -45,7 +45,26 @@ Podemos observar que los datos pertenecen a 40 pacientes en los cuales se indica
 analiticas <- read_delim("INPUT/DATA/analiticas.csv", delim = ";") 
 str(analiticas)
 analiticas
+hemoglobina_na <- sum(is.na(analiticas$hemoglobina))
+glucosa_na <- sum(is.na(analiticas$glucosa))
+colesterol_na <- sum(is.na(analiticas$colesterol))
+visita_na <- sum(is.na(analiticas$visita))
+view(analiticas)
+cat("Los numeros de NA en cada una son Hemoglobina:",hemoglobina_na, "Glucosa:",glucosa_na, "Colesteros:",colesterol_na, "Visita:" , visita_na )
 
 ```
+No hay valores ausentes todos los datos estan completados 
 
-#Ejercicio 3:   
+#Ejercicio 3:  
+```{r}
+analiticas <- read_delim("INPUT/DATA/analiticas.csv", delim = ";") 
+str(analiticas)
+analiticas
+hemoglobina_na <- sum(is.na(analiticas$hemoglobina))
+glucosa_na <- sum(is.na(analiticas$glucosa))
+colesterol_na <- sum(is.na(analiticas$colesterol))
+visita_na <- sum(is.na(analiticas$visita))
+
+cat("Los numeros de NA en cada una son Hemoglobina:",hemoglobina_na, "Glucosa:",glucosa_na, "Colesteros:",colesterol_na, "Visita:" , visita_na )
+```
+
