@@ -74,3 +74,25 @@ Se puede observar que el numero de columans no varia sino que cambia el numero d
 **Cuenstión 2:** porque en los datos de analiticas hay pacientes que presentan más de un registro de analiticas por lo que que salen mayor numero de datos de cruce. Se puede comprobar que el numero de pacientes esta correctamente  introducido ya que el tibble presenta 40 filas igual que el numero de pacientes.
 
 **Cuenstión 3:** Eso se puede comproba con un left join pero en este caso alterando el orden y poniendo analiticas en el lado izquierdo y pacientes en el lado derecho. Al realizar el cruce se muestra un numero mayor de 82 filas. Con esto podemos afirmar que ha pacientes en analiticas que no han sido ingreados o que no tienen registro en pacientes. Son un total de 4 pacientes con 2 analiicas realizadas por cada uno (P41, P42 P43, P44). Estos pacientes no aparecen en los joins solicitados ya que no permiten realizar el cruce innir en el que solo se incluyes los datos que esten en los dos y el el left incluye todos los datos de pacientes y sus datos de analiticas por lo que si no estan registrados en pacientes no apareceran.
+
+# Ejercicio 4 : Visualización
+
+```{r}
+pacientes_analitic <- left_join(pacientes, analiticas, by = c("id_paciente" = "paciente_id"))
+#pacientes_analitic <- pivot_longer(pacientes_analitic, cols =  c("colesterol", "glucosa","hemoglobina"), names_to = "Analiticas", values_to = "valor_analiticas")
+#tabla <- pacientes_analitic %>%
+#  dplyr::filter(!is.na(glucosa)) %>%
+#  ggplot(aes(x = sexo,
+#             y = valor_analiticas,
+#             fill = ingreso.servicio)) +
+#  geom_boxplot(alpha = 0.85, outlier.alpha = 0.4) +
+#  coord_flip() +
+#  scale_fill_brewer(palette = "Set2") +
+#  labs(title = "",
+#    subtitle = "",
+#    x = "Sexo",
+#    y = "Valor de la analitica"
+#  ) +
+#  theme_classic() +
+# theme(legend.position = "none")
+```
